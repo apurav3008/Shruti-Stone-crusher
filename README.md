@@ -3,18 +3,92 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Shruti Stone Crusher - Kapsi Palam</title>
+  <title>Shruti Stone Crusher - Kapsi, Palam</title>
   <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    body { font-family: Arial, sans-serif; line-height: 1.6; background: #f8f9fa; }
-    header { background: #2c3e50; color: #fff; padding: 20px 0; text-align: center; }
-    header h1 { margin-bottom: 5px; }
-    nav { margin-top: 10px; }
-    nav a { color: #fff; margin: 0 15px; text-decoration: none; font-weight: bold; }
-    nav a:hover { color: #f1c40f; }
-    section { padding: 40px 20px; max-width: 1000px; margin: auto; }
-    .services, .contact { background: #fff; margin-top: 20px; border-radius: 8px; padding: 20px; box-shadow: 0px 2px 5px rgba(0,0,0,0.1); }
-    h2 { color: #2c3e50; margin-bottom: 15px; }
+    body { font-family: Arial, sans-serif; margin: 0; padding: 0; }
+    header { background: #333; color: white; text-align: center; padding: 20px; }
+    nav { background: #555; padding: 10px; text-align: center; }
+    nav a { color: white; text-decoration: none; margin: 0 15px; }
+    section { padding: 20px; }
+    .contact { background: #f4f4f4; padding: 30px; border-radius: 10px; max-width: 500px; margin: auto; }
+    input, textarea { width: 100%; padding: 10px; margin: 10px 0; border-radius: 5px; border: 1px solid #ccc; }
+    button { background: #333; color: white; border: none; padding: 12px; border-radius: 5px; cursor: pointer; width: 100%; }
+    button:hover { background: #555; }
+    #form-status { margin-top: 15px; font-weight: bold; }
+    iframe { width: 100%; border: none; border-radius: 10px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Shruti Stone Crusher</h1>
+    <p>Kapsi, Palam - Maharashtra</p>
+  </header>
+
+  <nav>
+    <a href="#about">About</a>
+    <a href="#services">Services</a>
+    <a href="#contact">Contact</a>
+    <a href="#location">Location</a>
+  </nav>
+
+  <section id="about">
+    <h2>About Us</h2>
+    <p>Shruti Stone Crusher is a leading provider of high-quality stone aggregates and crushed stone in Kapsi, Palam. 
+    We serve local construction and infrastructure projects with reliable and affordable material supply.</p>
+  </section>
+
+  <section id="services">
+    <h2>Our Services</h2>
+    <ul>
+      <li>Stone Crushing</li>
+      <li>Aggregate Supply</li>
+      <li>Construction Material Delivery</li>
+    </ul>
+  </section>
+
+  <section id="contact" class="contact">
+    <h2>Contact Us</h2>
+    <form id="contact-form">
+      <input type="text" name="from_name" placeholder="Your Name" required>
+      <input type="email" name="reply_to" placeholder="Your Email" required>
+      <input type="text" name="phone" placeholder="Your Contact Number" required>
+      <textarea name="message" rows="5" placeholder="Your Message" required></textarea>
+      <button type="submit">Send Message</button>
+    </form>
+    <p id="form-status"></p>
+  </section>
+
+  <section id="location">
+    <h2>Find Us on Map</h2>
+    <iframe 
+      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3726.196768815133!2d76.857!3d18.459!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bd017b2b31e0bfb%3A0x0000000000000000!2sKapsi%2C%20Palam%2C%20Maharashtra!5e0!3m2!1sen!2sin!4v1694354999999" 
+      width="600" 
+      height="450" 
+      allowfullscreen="" 
+      loading="lazy" 
+      referrerpolicy="no-referrer-when-downgrade">
+    </iframe>
+  </section>
+
+  <!-- EmailJS Script -->
+  <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+  <script>
+    (function(){
+      emailjs.init("YOUR_USER_ID"); // Replace with your EmailJS User ID
+    })();
+
+    document.getElementById("contact-form").addEventListener("submit", function(event) {
+      event.preventDefault();
+      emailjs.sendForm("YOUR_SERVICE_ID", "YOUR_TEMPLATE_ID", this)
+        .then(function() {
+          document.getElementById("form-status").innerText = "✅ Message sent successfully!";
+        }, function(error) {
+          document.getElementById("form-status").innerText = "❌ Failed to send message. Try again.";
+        });
+    });
+  </script>
+</body>
+</html>    h2 { color: #2c3e50; margin-bottom: 15px; }
     footer { background: #2c3e50; color: #fff; text-align: center; padding: 15px 10px; margin-top: 20px; }
     iframe { border-radius: 8px; border: none; }
   </style>
